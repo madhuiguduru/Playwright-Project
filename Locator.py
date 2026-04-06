@@ -1,0 +1,16 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    browser=p.chromium.launch(headless=False)
+    page=browser.new_page()
+    page.goto("https://demo.automationtesting.in/Register.html")
+    page.wait_for_timeout(4000)
+    page.locator('//input[@placeholder="First Name"]').fill("Madhu")
+    page.locator('//input[@placeholder="Last Name"]').fill("Iguduru")
+    page.locator('//input[@placeholder="Last Name"]').fill("Iguduru")
+    page.locator('//textarea[@rows="3"]').fill("Marathalli")
+    page.locator('//input[@type="email"]').fill("abc@gmail.com")
+    page.locator('//input[@type="tel"]').fill("9988776655")
+    page.locator('//input[@value="Male"]').check()
+    page.locator('//input[@id="checkbox1"]').check()
+    page.locator('//input[@id="checkbox2"]').check()
+    page.wait_for_timeout(4000)
